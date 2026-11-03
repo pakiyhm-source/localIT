@@ -2,6 +2,10 @@
 
 ![IT Asset Management Cover](https://via.placeholder.com/1200x400.png?text=IT+Asset+Management+System)
 
+> [!IMPORTANT]
+> **Project Status: Proof of Concept / Retired from Internal Production**
+> This application was originally developed and piloted as a lightweight, proof-of-concept IT asset tracker with barcode scanning support. To comply with corporate cybersecurity governance, eliminate unmanaged internal web services (shadow IT mitigation), and adhere to central IT compliance policies, active production asset tracking was transitioned back to standard corporate spreadsheets and enterprise systems. This repository is maintained for demonstration, technical reference, and educational purposes.
+
 A lightweight, high-performance IT Asset Management System designed specifically for internal IT departments. Built to streamline inventory tracking, assignments, maintenance, and auditing without the bloat of heavy frameworks. Fully optimized for 2D barcode scanners and fast, frictionless daily operations.
 
 ## 🌟 Key Features
@@ -16,18 +20,28 @@ A lightweight, high-performance IT Asset Management System designed specifically
 
 ## 🛠️ Tech Stack
 
-This project was built focusing on **speed, security, and simplicity**. It uses a lightweight procedural architecture that is extremely easy to deploy on any local network server.
+This project was built focusing on **speed, simplicity, and zero deployment overhead**. It uses a lightweight procedural architecture that is easy to spin up in local testing environments:
 
 *   **Backend:** PHP 8+ (PDO), SQLite3
 *   **Frontend:** HTML5, Vanilla JavaScript, CSS Variables
 *   **Styling:** Bootstrap 5 (via CDN), Bootstrap Icons
 
-## 🚀 Installation & Setup
+## 🔒 Security Notes & Governance Consideration
+
+When building internal operational tools within enterprise environments, technical capabilities must be balanced with corporate security governance:
+
+*   **Shadow IT Mitigation:** Running standalone custom web applications on local workstations or unmanaged internal servers introduces patch management and compliance overhead. Reverting active tracking to enterprise-approved tools was a proactive risk-reduction decision.
+*   **Environment Isolation:** This project is intended strictly for local development or air-gapped lab testing. It should never be exposed to public networks without a hardened reverse proxy, authentication layer (SSO/Entra ID), and role-based access control.
+*   **Prepared Statements:** 100% of database queries use PDO Prepared Statements with parameterized inputs to guard against SQL Injection.
+*   **CSRF Protection:** State-mutating operations (`POST` requests) require valid CSRF tokens.
+*   **Data Integrity Constraints:** Strict database constraints enforce unique identifiers (`hostname`, `serial_number`) and valid status flags.
+
+## 🚀 Installation & Setup (Local Development)
 
 1.  **Clone the Repository:**
     ```bash
-    git clone https://github.com/yourusername/asset-mgr.git
-    cd asset-mgr
+    git clone https://github.com/pakiyhm/localIT.git
+    cd localIT
     ```
 
 2.  **Start a PHP Server:**
@@ -55,12 +69,6 @@ This project was built focusing on **speed, security, and simplicity**. It uses 
 ├── actions.php         # Transaction Handlers
 └── ...
 ```
-
-## 🛡️ Security & Integrity
-
-*   **CSRF Protection:** All mutating operations (`POST` requests) are secured with CSRF tokens.
-*   **Prepared Statements:** 100% of database queries use PDO Prepared Statements to prevent SQL Injection.
-*   **Data Integrity Constraints:** Strict SQLite constraints enforce unique identifiers (`hostname`, `serial_number`) and valid statuses.
 
 ## 📝 License
 
